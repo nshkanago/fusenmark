@@ -1,0 +1,12 @@
+/* 台紙：付箋と見分けがつくように、点の模様と太めの枠にする */
+body { border: 2px solid var(--bar); background: var(--bg); }
+.sheet {
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.sheet .hint { color: var(--muted); font-size: 13px; user-select: none; }
+.look-panel { border-top: none; }
+.sheet[hidden] { display: none; }
+.icon[hidden] { display: none; }

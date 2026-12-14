@@ -1,0 +1,3 @@
+# GNU 版 Rust で、w64devkit の gcc を使いつつ Rust 同梱の mingw ライブラリ（libgcc_eh など）でリンクする
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-self-contained=yes"]

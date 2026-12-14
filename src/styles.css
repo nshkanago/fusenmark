@@ -1,0 +1,204 @@
+:root {
+  --bg: #fff7c2;
+  --bar: #f7e98a;
+  --ink: #2b2a26;
+  --muted: #6f6a55;
+  --line: rgba(0, 0, 0, 0.12);
+  --code-bg: rgba(0, 0, 0, 0.07);
+  --link: #1a5fb4;
+  --hover: rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+body.color-yellow { --bg: #fff7c2; --bar: #f7e98a; }
+body.color-green  { --bg: #e2f5d7; --bar: #c4e8ae; }
+body.color-pink   { --bg: #fde2ea; --bar: #f8c3d3; }
+body.color-blue   { --bg: #dcecfb; --bar: #bcd9f5; }
+body.color-gray   { --bg: #eeeeec; --bar: #d8d8d4; }
+/* 黒地に白い文字。線・コードの地・リンクも暗い地で読める色にする */
+body.color-black  {
+  --bg: #1f1f1f; --bar: #2e2e2e; --ink: #f2f2f2; --muted: #a8a8a8; --line: rgba(255, 255, 255, 0.18);
+  --code-bg: rgba(255, 255, 255, 0.1); --link: #8ab4f8; --hover: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  color-scheme: dark; /* チェックボックス・スクロールバー・スライダーも暗い地に合わせる */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+/* body の地の色が画面全体の下地へ引き継がれると透過が効かないので、html に透明な背景画像を置いて止める */
+html { background: linear-gradient(transparent, transparent); }
+/* 読み込むまで隠す（色と透過率が決まる前の黄色を見せない）。main.js が外す */
+html.loading body { visibility: hidden; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 4px;
+  background: var(--bar);
+  user-select: none;
+  flex: none;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  line-height: 30px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+.title.empty { color: var(--muted); font-weight: 400; opacity: 0.8; }
+.title-input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.icon {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  min-width: 26px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.icon:hover { background: var(--hover); }
+.look-panel {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: var(--bar);
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.look-panel[hidden] { display: none; }
+.look-panel input { flex: 1; min-width: 0; }
+#opacity-value { width: 3em; text-align: right; }
+.opacity-hint { flex-basis: 100%; font-size: 11px; }
+#btn-look.on { color: var(--ink); background: var(--hover); }
+.icon { flex: none; }
+#btn-top { opacity: 0.45; filter: grayscale(1); }
+#btn-top.on { opacity: 1; filter: none; background: var(--hover); }
+/* 黒地では 📌・🗑 が地に沈むので明るくする */
+body.color-black #btn-top:not(.on) { opacity: 0.75; filter: grayscale(1) brightness(2.2); }
+body.color-black #btn-delete:not(.armed) { filter: grayscale(1) brightness(2.2); }
+#btn-close:hover { color: #fff; background: #8a8577; }
+#btn-delete.armed { color: #fff; background: #c0392b; font-size: 12px; }
+
+.colors { display: flex; flex-basis: 100%; gap: 8px; padding: 3px 2px; }
+.swatch {
+  width: 20px; height: 20px; padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.swatch.current { outline: 2px solid var(--muted); outline-offset: 1px; }
+.swatch[data-color="yellow"] { background: #fff1a0; }
+.swatch[data-color="green"]  { background: #c4e8ae; }
+.swatch[data-color="pink"]   { background: #f8c3d3; }
+.swatch[data-color="blue"]   { background: #bcd9f5; }
+.swatch[data-color="gray"]   { background: #d8d8d4; }
+.swatch[data-color="black"]  { background: #1f1f1f; border-color: rgba(255, 255, 255, 0.5); }
+
+main { flex: 1; min-height: 0; display: flex; }
+.view, .editor {
+  flex: 1;
+  width: 100%;
+  overflow: auto;
+  padding: 8px 12px 12px;
+}
+.view { outline: none; overflow-wrap: anywhere; font-family: var(--note-font, inherit); font-size: var(--note-size, 14px); }
+.status {
+  flex: none;
+  padding: 3px 10px;
+  background: #fbe3e4;
+  color: #b00020;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(176, 0, 32, 0.25);
+}
+.editor {
+  border: none;
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--note-font, inherit);
+  font-size: var(--note-size, 14px);
+  line-height: 1.5;
+}
+.hint { color: var(--muted); }
+
+.view > :first-child { margin-top: 0; }
+.view h1, .view h2, .view h3, .view h4, .view h5, .view h6 { margin: 0.6em 0 0.3em; line-height: 1.3; }
+.view h1 { font-size: 1.45em; }
+.view h2 { font-size: 1.25em; border-bottom: 1px solid var(--line); }
+.view h3 { font-size: 1.1em; }
+.view h4, .view h5, .view h6 { font-size: 1em; }
+.view p { margin: 0.4em 0; }
+.view ul, .view ol { margin: 0.3em 0; padding-left: 1.4em; }
+.view li.task { list-style: none; margin-left: -1.3em; }
+.view li.task > :is(ul, ol) { margin-left: 1.3em; }
+.view li.task > input { margin: 0 0.3em 0 0; vertical-align: -1px; cursor: pointer; }
+.view li.task > input:checked + span { color: var(--muted); text-decoration: line-through; }
+.view code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 0 0.25em;
+  border-radius: 3px;
+}
+.view pre {
+  background: var(--code-bg);
+  padding: 6px 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 0.4em 0;
+}
+.view pre code { background: none; padding: 0; }
+.view a { color: var(--link); cursor: pointer; }
+.view blockquote {
+  margin: 0.4em 0;
+  padding-left: 0.7em;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.view hr { border: none; border-top: 1px solid var(--line); margin: 0.6em 0; }
+.view table { border-collapse: collapse; margin: 0.4em 0; font-size: 0.95em; }
+.view th, .view td { border: 1px solid var(--line); padding: 2px 6px; }
+.view th { background: var(--code-bg); }
+.view .al-left { text-align: left; }
+.view .al-center { text-align: center; }
+.view .al-right { text-align: right; }
+
+/* 貼った画像 */
+.view img.image { display: block; max-width: 100%; height: auto; margin: 4px 0; border-radius: 4px; }
+.view .no-image { color: var(--muted); font-size: 0.9em; }

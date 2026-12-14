@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja" class="loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ボード</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="board.css" />
+    <script type="module" src="board.js"></script>
+  </head>
+  <body class="color-gray">
+    <header class="bar" data-tauri-drag-region>
+      <button id="btn-new" class="icon" title="このボードに新しい付箋">＋</button>
+      <button id="btn-fold" class="icon" title="たたむ（貼ってある付箋も隠す）">▾</button>
+      <div id="title" class="title" role="button" tabindex="0"></div>
+      <input id="title-input" class="title-input" type="text" maxlength="80" placeholder="ボードの名前" aria-label="ボードの名前" hidden />
+      <button id="btn-look" class="icon" title="色">🎨</button>
+      <button id="btn-top" class="icon" title="最前面に固定">📌</button>
+      <button id="btn-delete" class="icon" title="このボードを消す（付箋は残る）">🗑</button>
+      <button id="btn-close" class="icon" title="付箋ごと閉じる（消さない。また開くには、画面右下の ^ の中の付箋アイコンをクリック）">✕</button>
+    </header>
+    <div id="look-panel" class="look-panel" hidden>
+      <div class="colors" id="colors">
+        <button class="swatch" data-color="yellow" title="黄"></button>
+        <button class="swatch" data-color="green" title="緑"></button>
+        <button class="swatch" data-color="pink" title="ピンク"></button>
+        <button class="swatch" data-color="blue" title="青"></button>
+        <button class="swatch" data-color="gray" title="グレー"></button>
+        <button class="swatch" data-color="black" title="黒"></button>
+      </div>
+    </div>
+    <div id="status" class="status" role="status" hidden></div>
+    <main class="sheet"><p class="hint">付箋をここに落とすと貼り付きます</p></main>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fusenmark の設定</title>
+    <link rel="stylesheet" href="settings.css" />
+    <script type="module" src="settings.js"></script>
+  </head>
+  <body>
+    <div id="status" class="status" role="status" hidden></div>
+    <main>
+      <section>
+        <h2>新しい付箋</h2>
+        <p class="note">ここで決めた値は、これから作る付箋に使います（今ある付箋は変わりません）。</p>
+        <div class="row">
+          <span class="label">色</span>
+          <div class="colors" id="colors">
+            <label><input type="radio" name="color" value="yellow" /><span class="swatch c-yellow"></span>黄</label>
+            <label><input type="radio" name="color" value="green" /><span class="swatch c-green"></span>緑</label>
+            <label><input type="radio" name="color" value="pink" /><span class="swatch c-pink"></span>ピンク</label>
+            <label><input type="radio" name="color" value="blue" /><span class="swatch c-blue"></span>青</label>
+            <label><input type="radio" name="color" value="gray" /><span class="swatch c-gray"></span>グレー</label>
+            <label><input type="radio" name="color" value="black" /><span class="swatch c-black"></span>黒</label>
+          </div>
+        </div>
+        <div class="row">
+          <label class="label" for="opacity">透過率</label>
+          <input id="opacity" type="range" min="0" max="70" step="1" />
+          <span id="opacity-value" class="value"></span>
+        </div>
+        <div class="row">
+          <span class="label">大きさ</span>
+          <label>幅 <input id="width" type="number" min="280" max="1200" step="10" /></label>
+          <label>高さ <input id="height" type="number" min="120" max="1200" step="10" /></label>
+          <span class="note">px（幅 280〜1200、高さ 120〜1200）</span>
+        </div>
+        <div class="row">
+          <label class="label" for="position">出る位置</label>
+          <select id="position">
+            <option value="cascade">前の付箋の少し右下</option>
+            <option value="cursor">マウスのある所</option>
+            <option value="center">画面の中央</option>
+            <option value="top-right">画面の右上</option>
+          </select>
+        </div>
+        <div class="row">
+          <span class="label">最前面</span>
+          <label><input id="on_top" type="checkbox" /> 最初から最前面に固定（📌）</label>
+        </div>
+      </section>
+
+      <section>
+        <h2>文字</h2>
+        <div class="row">
+          <label class="label" for="font">フォント</label>
+          <select id="font">
+            <option value="system">標準（Segoe UI・游ゴシック UI）</option>
+            <option value="meiryo">メイリオ</option>
+            <option value="yu-gothic">游ゴシック</option>
+            <option value="biz-ud">BIZ UDP ゴシック</option>
+            <option value="ms-gothic">ＭＳ ゴシック</option>
+            <option value="consolas">Consolas（等幅）</option>
+          </select>
+        </div>
+        <div class="row">
+          <label class="label" for="font_size">大きさ</label>
+          <input id="font_size" type="range" min="10" max="28" step="1" />
+          <span id="font_size-value" class="value"></span>
+        </div>
+        <p class="note">フォントと文字の大きさは、今ある付箋にもすぐ効きます。付箋ごとの大きさは、付箋の上で Ctrl＋ホイール（Ctrl+0 でここの大きさに戻す）。</p>
+      </section>
+
+      <section>
+        <h2>キー・起動・タスクバー</h2>
+        <div class="row">
+          <label class="label" for="key_new">新しい付箋</label>
+          <input id="key_new" class="key" readonly />
+          <span id="key_new-state" class="value"></span>
+        </div>
+        <div class="row">
+          <label class="label" for="key_toggle">すべて表示／隠す</label>
+          <input id="key_toggle" class="key" readonly />
+          <span id="key_toggle-state" class="value"></span>
+        </div>
+        <p class="note">欄を押してから、使いたいキーを押します。Ctrl+Alt+N のように、Ctrl・Alt・Shift のうち2つ以上と組み合わせてください（ほかのアプリより優先されます）。</p>
+        <div class="row">
+          <span class="label">自動起動</span>
+          <label><input id="autostart" type="checkbox" /> Windows の起動時に開く</label>
+        </div>
+        <div class="row">
+          <span class="label">タスクバー</span>
+          <label><input id="taskbar" type="checkbox" /> 付箋をタスクバーに出す</label>
+        </div>
+        <p class="note">タスクバーに出さないときは、画面右下の ^ の中にある付箋アイコンをクリックすると、すべて出ます。</p>
+      </section>
+
+      <section>
+        <h2>保存場所</h2>
+        <p class="path" id="notes_dir"></p>
+        <p class="missing" id="dir-missing" hidden>このフォルダが見つかりません。つなぎ直すか、下のボタンで場所を変えてください。</p>
+        <div class="buttons">
+          <button id="btn-pick">別のフォルダにする…</button>
+          <button id="btn-default" hidden>最初の場所に戻す</button>
+          <button id="btn-open">フォルダを開く</button>
+        </div>
+        <div id="move-confirm" class="confirm" hidden>
+          <p id="move-text"></p>
+          <div class="buttons">
+            <button id="btn-move" class="primary">移す</button>
+            <button id="btn-move-cancel">やめる</button>
+          </div>
+        </div>
+        <p class="note">付箋は1枚ずつ、タイトル（空なら1行目）の名前の .md で置きます。貼った画像は images フォルダに置きます。</p>
+        <div class="row">
+          <span class="label">別の端末と同期</span>
+          <label><input id="adopt" type="checkbox" /> フォルダの .md を付箋として開く</label>
+        </div>
+        <div id="adopt-confirm" class="confirm" hidden>
+          <p id="adopt-text"></p>
+          <div class="buttons">
+            <button id="btn-adopt" class="primary">開く</button>
+            <button id="btn-adopt-cancel">やめる</button>
+          </div>
+        </div>
+        <p class="missing" id="too-many" hidden></p>
+        <p class="note">オンにすると、別の端末から届いた .md も付箋になります。付箋を消すと、同じフォルダを使うほかの端末からも消えます。位置・色・ボードは端末ごとです。README.md は開きません。</p>
+      </section>
+
+      <section>
+        <h2>AI から使う</h2>
+        <p class="note">Claude などの AI が、付箋を貼ったり直したりできるようにします。AI が読んだ付箋の中身は、その AI のサービスに送られます。AI が作った付箋には 🤖 が付きます。AI が消した付箋や、自分で書いた中身を AI が書き換える前の中身は、「消した付箋」に残ります。</p>
+        <div class="row">
+          <label class="label" for="ai">使える付箋</label>
+          <select id="ai">
+            <option value="off">使わない</option>
+            <option value="own">AI が作った付箋だけ</option>
+            <option value="all">すべての付箋（自分で書いたものも）</option>
+          </select>
+        </div>
+        <p class="note warn" id="ai-risk" hidden>「フォルダの .md を付箋として開く」がオンです。ほかの人も書けるフォルダで「すべての付箋」を選ぶと、ほかの人が付箋に書いた文に AI がだまされ、付箋を消したり、別の付箋の中身を会話に出したりすることがあります。</p>
+        <div id="ai-more">
+          <div class="row">
+            <span class="label">AI から貼る</span>
+            <label><input id="ai_auto" type="checkbox" /> 頼まなくても貼ってよい</label>
+          </div>
+          <p class="note">オンにすると、AI に「自分から貼ってよい」と伝えます。オフなら、頼んだときだけ貼るよう伝えます（「貼りますか？」と聞くことはあります）。切り替えたら、AI の会話を新しく始めると効きます。</p>
+          <p class="note">Claude Code とつなぐには、次のコマンドを一度だけ実行します。</p>
+          <p class="path" id="mcp_command"></p>
+          <div class="buttons"><button id="btn-copy">コマンドをコピー</button></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>消した付箋</h2>
+        <ul id="trash" class="trash"></ul>
+        <div class="buttons">
+          <button id="btn-empty">空にする</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

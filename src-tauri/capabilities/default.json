@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "付箋のウィンドウに許すこと：移動のためのドラッグ、タスクバーに出す題名、✕ で閉じる（allow-close）、閉じる前に保存してから閉じる（onCloseRequested が保存のあと destroy するため allow-destroy）。保存などはアプリのコマンドで行う",
+  "windows": ["note-*"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-title",
+    "core:window:allow-close",
+    "core:window:allow-destroy"
+  ]
+}

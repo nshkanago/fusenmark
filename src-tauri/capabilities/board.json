@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "board",
+  "description": "ボードのウィンドウに許すこと：移動のためのドラッグ。名前・色・たたむなどはアプリのコマンドで行い、コマンドの側でもボードのウィンドウかを確かめる",
+  "windows": ["board-*"],
+  "permissions": ["core:default", "core:window:allow-start-dragging"]
+}

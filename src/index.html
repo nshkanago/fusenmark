@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja" class="loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>付箋</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body class="color-yellow">
+    <header class="bar" data-tauri-drag-region>
+      <button id="btn-new" class="icon" title="新しい付箋">＋</button>
+      <div id="title" class="title" role="button" tabindex="0"></div>
+      <input id="title-input" class="title-input" type="text" maxlength="80" placeholder="タイトル" aria-label="タイトル" hidden />
+      <button id="btn-look" class="icon" title="色と透過率">🎨</button>
+      <button id="btn-top" class="icon" title="最前面に固定">📌</button>
+      <button id="btn-delete" class="icon" title="この付箋を削除">🗑</button>
+      <button id="btn-close" class="icon" title="閉じる（消さない。また開くには、画面右下の ^ の中の付箋アイコンをクリック）">✕</button>
+    </header>
+    <div id="look-panel" class="look-panel" hidden>
+      <div class="colors" id="colors">
+        <button class="swatch" data-color="yellow" title="黄"></button>
+        <button class="swatch" data-color="green" title="緑"></button>
+        <button class="swatch" data-color="pink" title="ピンク"></button>
+        <button class="swatch" data-color="blue" title="青"></button>
+        <button class="swatch" data-color="gray" title="グレー"></button>
+        <button class="swatch" data-color="black" title="黒（白い文字）"></button>
+      </div>
+      <label for="opacity-range">透過率</label>
+      <input id="opacity-range" type="range" min="0" max="70" step="1" value="0" />
+      <span id="opacity-value">0%</span>
+      <span class="opacity-hint">付箋の上で Alt＋ホイールでも変えられる</span>
+    </div>
+    <div id="status" class="status" role="status" hidden></div>
+    <main>
+      <div id="view" class="view" tabindex="0"></div>
+      <textarea id="editor" class="editor" hidden spellcheck="false"
+        placeholder="Markdown で書けます（Esc で表示に戻る）"></textarea>
+    </main>
+  </body>
+</html>
